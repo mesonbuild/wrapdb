@@ -4400,6 +4400,14 @@
       "3.2.4-1"
     ]
   },
+  "sdl3_net": {
+    "dependency_names": [
+      "sdl3_net"
+    ],
+    "versions": [
+      "3.2.0-1"
+    ]
+  },
   "sdl3_ttf": {
     "dependency_names": [
       "sdl3_ttf"
