@@ -3,7 +3,7 @@ project(
   'c',
   meson_version: '>=0.56.0',
   license: 'MIT',
-  version: '3.7.1',
+  version: '3.7.2',
 )
 
 mi_sources = []
@@ -165,6 +165,7 @@ install_headers(
   'include/mimalloc.h',
   'include/mimalloc-new-delete.h',
   'include/mimalloc-override.h',
+  'include/mimalloc-profile.h',
   'include/mimalloc-stats.h',
 )
 
