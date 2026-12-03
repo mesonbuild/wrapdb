@@ -22,7 +22,6 @@ WPACKET_sub_allocate_bytes__
 WPACKET_sub_memcpy__
 WPACKET_sub_reserve_bytes__
 ssl3_cbc_digest_record
-ssl3_cbc_remove_padding_and_mac
 tls1_cbc_remove_padding_and_mac
 """.splitlines()
 

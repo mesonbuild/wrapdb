@@ -1,23 +1,42 @@
 diff --git a/openssl/config/generate_gypi.pl b/openssl/config/generate_gypi.pl
 --- a/openssl/config/generate_gypi.pl
 +++ b/openssl/config/generate_gypi.pl
-@@ -361,7 +361,35 @@
+@@ -110,8 +110,13 @@
+ copy("$src_dir/apps/progs.c",
+      "$base_dir/apps") or die "Copy failed: $!";
+ make_path("$base_dir/apps/include");
+-copy("$src_dir/apps/include/configuration.h", "$base_dir/apps/include/")
+-    or die "Copy apps/include/configuration.h failed: $!";
++# This generated header is called `configuration.h` in OpenSSL 4.1.0 and
++# `app_conf.h` since OpenSSL 4.1.1
++foreach my $apps_conf ('configuration.h', 'app_conf.h') {
++  next unless -f "$src_dir/apps/include/$apps_conf";
++  copy("$src_dir/apps/include/$apps_conf", "$base_dir/apps/include/")
++      or die "Copy apps/include/$apps_conf failed: $!";
++}
+ 
+ # OpenSSL 4.x generates provider parameter decoders alongside its sources.
+ my @generated_includes = sort grep { /\.inc$/ }
+@@ -408,10 +413,40 @@
+ open(CLGYPI, "> ./archs/$arch/$asm/openssl-cl.gypi");
  print CLGYPI "$clgypi";
  close(CLGYPI);
-
++
 +# Create meson.build
 +my $mtemplate =
 +    Text::Template->new(TYPE => 'FILE',
 +                        SOURCE => 'meson.build.tmpl',
 +                        DELIMITERS => [ "%%-", "-%%" ]
 +                        );
-+
+ 
 +my $meson = $mtemplate->fill_in(
 +    HASH => {
 +        libssl_srcs => \@libssl_srcs,
 +        libcrypto_srcs => \@libcrypto_srcs,
 +        lib_defines => \@lib_defines,
 +        generated_srcs => \@generated_srcs,
++        common_files => \%common_files,
++        generated_include_dirs => \@generated_include_dirs,
 +        apps_openssl_srcs => \@apps_openssl_srcs,
 +        libapps_srcs => \@libapps_srcs,
 +        config => \%config,
@@ -34,7 +53,9 @@ diff --git a/openssl/config/generate_gypi.pl b/openssl/config/generate_gypi.pl
 +close(MESON);
 +
  # Clean Up
- my $cmd2 ="cd $src_dir; make -f $makefile clean; make -f $makefile distclean;" .
+ my $cmd2 ="cd $src_dir && make -f $makefile clean && make -f $makefile distclean && " .
 -    "git clean -f $src_dir";
 +    "git clean -f .";
  system($cmd2) == 0 or die "Error in system($cmd2)";
+ 
+ # Recreate wrappers after cleanup, including headers added by newer releases.
