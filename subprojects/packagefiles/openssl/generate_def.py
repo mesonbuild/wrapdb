@@ -42,7 +42,7 @@ def main():
             continue
         if system and not system.startswith("!"):
             continue
-        if any(tag in "COMP CRYPTO_MDEBUG DGRAM EC_NISTP_64_GCC_128 EGD MD2 RC5 SSL3_METHOD UNIT_TEST".split() for tag in tags.split(",")):
+        if any(tag in "COMP CRYPTO_MDEBUG EC_NISTP_64_GCC_128 EGD MD2 RC5 SCTP SSL3_METHOD UNIT_TEST".split() for tag in tags.split(",")):
             continue
         print("    {} @{}".format(name, ordinal))
     if args.fixup_crypto:
