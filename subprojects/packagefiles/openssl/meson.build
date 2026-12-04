@@ -344,6 +344,26 @@ foreach library : openssl_libraries
   endif
 endforeach
 
+# For shared builds, ssl needs some sources of crypto as well.
+# This should be handled by the Node.js generator generate_gypi.pl, but it isn't, as that is meant for static builds.
+# It could be added to the patch for generate_gypi.pl, but it should apply to all architectures anyway.
+if get_option('default_library') in ['shared', 'both']
+  libssl_sources += [
+    'crypto/ctype.c',
+    'crypto/getenv.c',
+    'crypto/hashtable/hashfunc.c',
+    'crypto/packet.c',
+    'crypto/quic_vlint.c',
+    'crypto/rbtree/rbtree.c',
+    'crypto/siphash/siphash.c',
+    'crypto/thread/arch.c',
+    'crypto/thread/arch/thread_win.c',
+    'crypto/thread/arch/thread_posix.c',
+    'crypto/thread/arch/thread_none.c',
+    'crypto/time.c',
+  ]
+endif
+
 # We may need to add some defines for static builds
 if get_option('default_library') == 'static'
   defines += [
