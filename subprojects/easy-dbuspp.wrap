@@ -1,0 +1,8 @@
+[wrap-file]
+directory = easy-dbuspp-0.3.4
+source_url = https://github.com/rzvncj/easy-dbuspp/archive/refs/tags/v0.3.4.tar.gz
+source_filename = easy-dbuspp-0.3.4.tar.gz
+source_hash = 67eecc2e8dc400415575ecda71cbb1ea751372ff087c538e76a035c6f41016ea
+
+[provide]
+dependency_names = easy-dbuspp
