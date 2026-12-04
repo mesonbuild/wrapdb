@@ -9,8 +9,10 @@ project(
 
 subdir('include')
 
+install_headers(zpp_header)
+
 zpp_bits_dep = declare_dependency(
   include_directories: incdir,
-  sources: copy,
+  sources: zpp_header,
 )
 meson.override_dependency('zpp_bits', zpp_bits_dep)
