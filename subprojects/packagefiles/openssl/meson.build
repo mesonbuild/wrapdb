@@ -1,7 +1,7 @@
 project(
   'openssl',
   'c',
-  version: '3.5.9',
+  version: '3.5.10',
   license: 'Apache-2.0',
   meson_version: '>= 0.56',
   default_options: ['warning_level=1'],
