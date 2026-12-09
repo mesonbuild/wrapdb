@@ -937,6 +937,14 @@
       "13.0.0-1"
     ]
   },
+  "easy-dbuspp": {
+    "dependency_names": [
+      "easy-dbuspp"
+    ],
+    "versions": [
+      "0.3.4-1"
+    ]
+  },
   "eigen": {
     "dependency_names": [
       "eigen3"
