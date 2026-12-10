@@ -1,8 +1,8 @@
 [wrap-file]
-directory = libxkbcommon-xkbcommon-1.11.0
-source_url = https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-1.11.0.tar.gz
-source_filename = libxkbcommon-1.11.0.tar.xz
-source_hash = 78a6b14f16e9a55025978c252e53ce9e16a02bfdb929550b9a0db5af87db7e02
+directory = libxkbcommon-xkbcommon-1.13.3
+source_url = https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-1.13.3.tar.gz
+source_filename = libxkbcommon-1.13.3.tar.xz
+source_hash = b50339154ec5351fe985cfa874cd3367e1e656b2688a1f23f3ed856fbb94d6f2
 
 [provide]
 dependency_names = xkbcommon, xkbcommon-x11, xkbregistry
