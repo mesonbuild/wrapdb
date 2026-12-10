@@ -1,8 +1,8 @@
 [wrap-file]
-directory = cpp-httplib-0.68.0
-source_url = https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.68.0.tar.gz
-source_filename = cpp-httplib-0.68.0.tar.gz
-source_hash = 637eb1e976c613b035bfa36f158bb4710eb48127da6947c20cda24c19d43f4d8
+directory = cpp-httplib-0.70.0
+source_url = https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.70.0.tar.gz
+source_filename = cpp-httplib-0.70.0.tar.gz
+source_hash = 8692d235059c79e96967688f172e9db0ae3a3aebceeeadbe8606f28418775a48
 
 [provide]
 dependency_names = cpp-httplib
