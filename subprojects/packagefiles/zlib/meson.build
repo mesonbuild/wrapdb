@@ -1,7 +1,7 @@
 project(
   'zlib',
   'c',
-  version: '1.3.2',
+  version: '1.4',
   license: 'Zlib',
   meson_version: '>=0.56.0',
 )
