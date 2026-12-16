@@ -4,6 +4,7 @@ source_url = https://www.apache.org/dyn/closer.lua?action=download&filename=arro
 source_fallback_url = https://github.com/apache/arrow-nanoarrow/releases/download/apache-arrow-nanoarrow-0.10.0/apache-arrow-nanoarrow-0.10.0.tar.gz
 source_filename = apache-arrow-nanoarrow-0.10.0.tar.gz
 source_hash = 3320e2d5f03408d84626e386fd3265a6f318e897c25a2ebae2c7aebf2f80a2c8
+patch_directory = nanoarrow
 
 [provide]
 dependency_names = nanoarrow, nanoarrow-ipc
