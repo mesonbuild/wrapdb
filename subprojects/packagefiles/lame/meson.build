@@ -23,6 +23,37 @@ m_dep = cc.find_library(
   required: false,
 )
 
+# util.c asks __builtin_cpu_supports() which vector routines the CPU can
+# run, wherever the compiler has the builtin.  clang-cl has it, but its
+# support code (__cpu_model) is in clang's runtime library, which the
+# MSVC linker is not given: find it from clang-cl's resource directory.
+clang_rt_dep = dependency(
+  '',
+  required: false,
+)
+if cc.get_id() == 'clang-cl' and cpu_family in ['x86', 'x86_64']
+  _resource_dir = run_command(
+    cc.cmd_array(),
+    '/clang:-print-resource-dir',
+    check: false,
+  ).stdout().strip()
+  _arch = cpu_family == 'x86' ? 'i386' : 'x86_64'
+  # The two layouts of LLVM's runtime libraries: per OS, with the
+  # architecture in the name, and per target triple.
+  foreach _rt : [
+    ['clang_rt.builtins-' + _arch, _resource_dir / 'lib' / 'windows'],
+    ['clang_rt.builtins', _resource_dir / 'lib' / _arch + '-pc-windows-msvc'],
+  ]
+    if _resource_dir != '' and not clang_rt_dep.found()
+      clang_rt_dep = cc.find_library(
+        _rt[0],
+        dirs: _rt[1],
+        required: false,
+      )
+    endif
+  endforeach
+endif
+
 # Headers and functions, as configure.ac checks them.  {{{
 
 foreach h : [

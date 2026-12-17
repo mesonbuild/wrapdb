@@ -32,7 +32,7 @@ if host_machine.system() == 'windows'
   )
 endif
 
-lame_deps = [m_dep, mpg123_dep]
+lame_deps = [m_dep, clang_rt_dep, mpg123_dep]
 
 lame_def = configure_file(
   input: '../include/lame.def',
