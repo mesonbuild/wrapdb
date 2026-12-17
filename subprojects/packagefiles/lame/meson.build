@@ -1,233 +1,153 @@
+# Meson build for LAME 4.1: the library, libmp3lame, and the lame program.
+# Ported from WrapDB's lame 3.100 build to 4.1, which has new configure
+# checks and vector routines and leaves MP3 decoding to libmpg123.  It
+# follows LAME's configure.ac.
+
 project(
   'lame',
   'c',
-  version: '3.100',
-  meson_version: '>=0.49',
-  license: 'LGPL-2.1-or-later',
+  version: '4.1',
+  meson_version: '>=0.60.0',
+  license: 'LGPL-2.0-or-later',
   default_options: ['warning_level=0'],
 )
 
 cc = meson.get_compiler('c')
 cpu_family = host_machine.cpu_family()
-
-build_decoder = get_option('decoder')
+gcc_syntax = cc.get_argument_syntax() == 'gcc'
 
 cdata = configuration_data()
-check_headers = [
+
+m_dep = cc.find_library(
+  'm',
+  required: false,
+)
+
+# Headers and functions, as configure.ac checks them.  {{{
+
+foreach h : [
   'alloca.h',
-  'ctype.h',
+  'asm/hwcap.h',
+  'dlfcn.h',
   'errno.h',
   'fcntl.h',
+  'fenv.h',
+  'fpu_control.h',
   'inttypes.h',
+  'langinfo.h',
   'limits.h',
   'linux/soundcard.h',
-  'sys/soundcard.h',
-  'memory.h',
-  'stdarg.h',
-  'stddef.h',
+  'machine/elf.h',
+  'ncurses/termcap.h',
   'stdint.h',
   'stdio.h',
   'stdlib.h',
   'string.h',
   'strings.h',
+  'sys/auxv.h',
+  'sys/soundcard.h',
   'sys/stat.h',
   'sys/time.h',
   'sys/types.h',
+  'sys/utime.h',
+  'termcap.h',
   'unistd.h',
+  'utime.h',
+  'wchar.h',
 ]
-
-if cc.check_header('xmmintrin.h')
-  cdata.set('HAVE_XMMINTRIN_H', 1)
-endif
-
-foreach h : check_headers
   if cc.has_header(h)
     cdata.set('HAVE_' + h.underscorify().to_upper(), 1)
   endif
 endforeach
 
-stdtypes = [
-  'int8_t',
-  'int16_t',
-  'int32_t',
-  'int64_t',
-  'uint8_t',
-  'uint16_t',
-  'uint32_t',
-  'uint64_t',
-  'long double',
-]
-
-foreach t : stdtypes
-  if cc.has_type(
-    t,
-    prefix: '#include <stdint.h>',
-  )
-    cdata.set('HAVE_@0@'.format(t.underscorify().to_upper()), 1)
-  endif
-endforeach
-
-cdata.set('A_INT32_T', 'int')
-cdata.set('A_INT64_T', cc.sizeof('long') == 8 ? 'long' : 'long long')
-cdata.set('A_UINT32_T', 'unsigned int')
-cdata.set(
-  'A_UINT64_T',
-  cc.sizeof('long') == 8 ? 'unsigned long' : 'unsigned long long',
-)
-
-sizes = [
-  'double',
-  'float',
-  'int',
-  'long',
-  'long long',
-  'long double',
-  'short',
-  'unsigned int',
-  'unsigned long',
-  'unsigned long long',
-  'unsigned short',
-]
-
-foreach s : sizes
-  cdata.set('SIZEOF_@0@'.format(s.underscorify().to_upper()), cc.sizeof(s))
-endforeach
-
-if cc.sizeof('long double') > cc.sizeof('double')
-  cdata.set('HAVE_LONG_DOUBLE_WIDER', 1)
-endif
-
-# mingw32 does not enable SSE by default
-if cc.get_argument_syntax() == 'gcc' and cpu_family == 'x86'
-  add_project_arguments(
-    '-msse',
-    language: 'c',
-  )
-endif
-
-# Approximate autoconf's STDC_HEADERS define
-have_stdc_headers = true
-stdc_headers = [
-  'HAVE_CTYPE_H',
-  'HAVE_STDARG_H',
-  'HAVE_STDDEF_H',
-  'HAVE_STDIO_H',
-  'HAVE_STDINT_H',
-  'HAVE_STDLIB_H',
-  'HAVE_STRING_H',
-]
-foreach h : stdc_headers
-  if not cdata.has(h)
-    have_stdc_headers = false
-  endif
-endforeach
-if have_stdc_headers
-  cdata.set('STDC_HEADERS', 1)
-endif
-
-# Enable the decoder
-if build_decoder
-  cdata.set('HAVE_MPGLIB', 1)
-  cdata.set('DECODE_ON_THE_FLY', 1)
-endif
-
-check_functions = {
-  'alloca': 'alloca.h',
+foreach f, h : {
+  'elf_aux_info': 'sys/auxv.h',
+  'feenableexcept': 'fenv.h',
+  'getauxval': 'sys/auxv.h',
   'gettimeofday': 'sys/time.h',
-  'memcpy': 'string.h',
-  'socket': 'sys/socket.h',
-  'strchr': 'string.h',
+  'nl_langinfo': 'langinfo.h',
+  'strnlen': 'string.h',
   'strtol': 'stdlib.h',
+  'sysctlbyname': 'sys/sysctl.h',
+  'utime': 'utime.h',
 }
-
-foreach f, h : check_functions
+  _prefix = '#define _GNU_SOURCE 1\n#include <sys/types.h>\n#include <@0@>'.format(
+    h,
+  )
   if cc.has_function(
     f,
-    prefix: '#include <@0@>'.format(h),
+    prefix: _prefix,
+    dependencies: m_dep,
   )
-    cdata.set('HAVE_@0@'.format(f.underscorify().to_upper()), 1)
+    cdata.set('HAVE_' + f.to_upper(), 1)
   endif
 endforeach
+if not cdata.has('HAVE_STRTOL')
+  error('Need strtol() from stdlib.h')
+endif
 
-# These functions are used unconditionally
-need_functions = {
-  'strtol': 'stdlib.h',
-}
+# alloca (AC_FUNC_ALLOCA).
+_alloca_prefix = cdata.has('HAVE_ALLOCA_H') ? '#include <alloca.h>' : '#include <malloc.h>'
+if cc.has_function(
+  'alloca',
+  prefix: _alloca_prefix,
+)
+  cdata.set('HAVE_ALLOCA', 1)
+endif
 
-foreach f, h : need_functions
-  if not cc.has_function(
-    f,
-    prefix: '#include <@0@>'.format(h),
-  )
-    error('Need @0@() from @1@'.format(f, h))
-  endif
+if cc.sizeof('long double') > cc.sizeof('double')
+  cdata.set('HAVE_LONG_DOUBLE', 1)
+  cdata.set('HAVE_LONG_DOUBLE_WIDER', 1)
+endif
+if host_machine.endian() == 'big'
+  cdata.set('WORDS_BIGENDIAN', 1)
+endif
+cdata.set('STDC_HEADERS', 1)
+if cdata.has('HAVE_SYS_TIME_H')
+  cdata.set('TIME_WITH_SYS_TIME', 1)
+endif
+
+# AC_USE_SYSTEM_EXTENSIONS.
+foreach _ext : [
+  '_ALL_SOURCE',
+  '_DARWIN_C_SOURCE',
+  '_GNU_SOURCE',
+  '_HPUX_ALT_XOPEN_SOCKET_API',
+  '_NETBSD_SOURCE',
+  '_OPENBSD_SOURCE',
+  '_POSIX_PTHREAD_SEMANTICS',
+  '__STDC_WANT_IEC_60559_ATTRIBS_EXT__',
+  '__STDC_WANT_IEC_60559_BFP_EXT__',
+  '__STDC_WANT_IEC_60559_DFP_EXT__',
+  '__STDC_WANT_IEC_60559_EXT__',
+  '__STDC_WANT_IEC_60559_FUNCS_EXT__',
+  '__STDC_WANT_IEC_60559_TYPES_EXT__',
+  '__STDC_WANT_LIB_EXT2__',
+  '__STDC_WANT_MATH_SPEC_FUNCS__',
+  '_TANDEM_SOURCE',
+  '__EXTENSIONS__',
+]
+  cdata.set(_ext, 1)
 endforeach
 
-if meson.version().version_compare('>= 0.62')
-  dl_dep = dependency(
-    'dl',
-    required: false,
-  )
-else
-  dl_dep = cc.find_library(
-    'dl',
-    required: false,
-  )
+# }}}
+
+# LAME's own settings, at configure's defaults.  {{{
+
+cdata.set('LAME_LIBRARY_BUILD', 1)
+# --enable-ieeehack is off by default.
+cdata.set('TAKEHIRO_IEEE754_HACK', 0)
+if cpu_family in ['x86', 'x86_64', 'ppc']
+  cdata.set('USE_FAST_LOG', 1)
 endif
 
-if dl_dep.found() and cc.has_header('dlfcn.h')
-  cdata.set('HAVE_DLFCN_H', 1)
-endif
-
-if meson.version().version_compare('>= 0.54')
-  curses_dep = dependency(
-    'curses',
-    required: get_option('tools'),
-  )
-else
-  curses_dep = dependency(
-    '',
-    required: false,
-  )
-endif
-
-if curses_dep.found()
-  if cc.has_header('ncurses/termcap.h')
-    cdata.set('HAVE_NCURSES_TERMCAP_H', 1)
-  endif
-  if cc.has_header('termcap.h')
-    cdata.set('HAVE_TERMCAP_H', 1)
-  endif
-  cdata.set('HAVE_TERMCAP', 1)
-endif
-
-if meson.version().version_compare('>= 0.60') and cc.has_header('langinfo.h')
-  iconv_dep = dependency(
-    'iconv',
-    required: get_option('iconv'),
-  )
-else
-  iconv_dep = dependency(
-    '',
-    required: false,
-  )
-endif
-
-if iconv_dep.found() and cc.has_header('langinfo.h')
-  cdata.set('HAVE_ICONV', 1)
-
-  iconv_const_test = '''
-      #include <iconv.h>
-      size_t iconv(iconv_t, const char**, size_t*, char**, size_t*);
-      int main(){}
-      '''
-  cdata.set(
-    'ICONV_CONST',
-    cc.compiles(
-      iconv_const_test,
-      dependencies: iconv_dep,
-    ) ? 'const' : '',
-  )
+mpg123_dep = dependency(
+  'libmpg123',
+  version: '>=1.26.0',
+  required: get_option('decoder'),
+)
+if mpg123_dep.found()
+  cdata.set('HAVE_MPG123', 1)
 endif
 
 cdata.set_quoted('PACKAGE', meson.project_name())
@@ -235,26 +155,245 @@ cdata.set_quoted('PACKAGE_NAME', meson.project_name())
 cdata.set_quoted('PACKAGE_TARNAME', meson.project_name())
 cdata.set_quoted('PACKAGE_VERSION', meson.project_version())
 cdata.set_quoted('VERSION', meson.project_version())
-cdata.set_quoted('PACKAGE_BUGREPORT', 'lame-dev@lists.sf.net')
+cdata.set_quoted('PACKAGE_BUGREPORT', 'lame-dev@lists.sourceforge.net')
 cdata.set_quoted('PACKAGE_URL', '')
-cdata.set(
+cdata.set_quoted(
   'PACKAGE_STRING',
-  '"@0@ @1@"'.format(meson.project_name(), meson.project_version()),
+  '@0@ @1@'.format(meson.project_name(), meson.project_version()),
 )
 
-cdata.set('TIME_WITH_SYS_TIME', 1)
-cdata.set_quoted('LT_OBJDIR', '.libs/')
-cdata.set('LAME_LIBRARY_BUILD', 1)
-cdata.set('_POSIX_PTHREAD_SEMANTICS', 1)
-cdata.set('_ALL_SOURCE', 1)
-cdata.set('_GNU_SOURCE', 1)
-cdata.set('_TANDEM_SOURCE', 1)
-cdata.set('__EXTENSIONS__', 1)
+# }}}
 
-#hacks
-cdata.set('TAKEHIRO_IEEE754_HACK', 1)
-cdata.set('USE_FAST_LOG', 1)
-cdata.set('HAVE_IEEE854_FLOAT80', 1)
+# Vector routines.  {{{
+#
+# As configure.ac: each tier is built where the compiler can build it, with
+# the same probe, first as is and then with the tier's own flags for its
+# files alone; which tier runs is decided per CPU at run time.  With MSVC
+# the probes pass without flags, as configMS.h assumes.
+
+_target_attr = '''
+#if defined (__GNUC__) && ((__GNUC__ > 4) || ((__GNUC__ == 4) && (__GNUC_MINOR__ >= 2)))
+#define TIER_TARGET __attribute__((target("@0@")))
+#else
+#define TIER_TARGET
+#endif
+'''
+
+_sse2_probe = '#include <xmmintrin.h>\n' + _target_attr.format('sse2') + '''
+static float probe_out;
+TIER_TARGET static void probe(void)
+{
+    __m128 v = _mm_set_ps(1.f, 2.f, 3.f, 4.f);
+    _mm_store_ss(&probe_out, _mm_sqrt_ps(_mm_mul_ps(v, v)));
+}
+int main(void) { probe(); return 0; }
+'''
+
+_avx2_probe = '#include <immintrin.h>\n' + _target_attr.format('avx2') + '''
+static const float probe_tbl[8] = { 0, 1, 2, 3, 4, 5, 6, 7 };
+static int probe_i;
+static float probe_f;
+TIER_TARGET static void probe(void)
+{
+    __m256i i = _mm256_set1_epi32(1);
+    __m256i m = _mm256_max_epi16(_mm256_packs_epi32(i, i), _mm256_setzero_si256());
+    probe_i = _mm256_extract_epi16(m, 0);
+    _mm_store_ss(&probe_f, _mm256_castps256_ps128(_mm256_i32gather_ps(probe_tbl, i, 4)));
+}
+int main(void) { probe(); return 0; }
+'''
+
+_avx512_probe = '#include <immintrin.h>\n' + _target_attr.format(
+  'avx512f,avx512vl,avx512bw,avx512dq',
+) + '''
+static const float probe_tbl[16] = {
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
+};
+static const int probe_itbl[16] = {
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
+};
+static int probe_i;
+static float probe_f;
+TIER_TARGET static void probe(void)
+{
+    __m512i i = _mm512_set1_epi32(1);
+    __m512i g = _mm512_i32gather_epi32(i, probe_itbl, 4);
+    __mmask16 m = _mm512_cmpgt_epu32_mask(i, _mm512_setzero_si512());
+    __m512i p = _mm512_packs_epi32(g, g);
+    probe_i = _mm512_reduce_max_epi32(p) + (int) m;
+    _mm_store_ss(&probe_f,
+                 _mm512_castps512_ps128(_mm512_i32gather_ps(i, probe_tbl, 4)));
+}
+int main(void) { probe(); return 0; }
+'''
+
+_neon_probe = '''
+#include <arm_neon.h>
+static int probe_out;
+static void probe(const int *p, int xlen)
+{
+    int32x4_t v = vmulq_s32(vld1q_s32(p), vdupq_n_s32(xlen));
+    int32x4_t c = vdupq_n_s32(0);
+    int32x2_t h;
+    c = vsubq_s32(c, vreinterpretq_s32_u32(vcgtq_s32(v, vdupq_n_s32(14))));
+    v = vminq_s32(v, vdupq_n_s32(15));
+    h = vpadd_s32(vget_low_s32(v), vget_high_s32(v));
+    probe_out = vget_lane_s32(h, 0) + vgetq_lane_s32(c, 0);
+}
+int main(void) { probe((const int *) 0, 16); return 0; }
+'''
+
+# [name, probe, flags to try after none, config define], lowest tier first.
+vector_tiers = []
+if cpu_family in ['x86', 'x86_64']
+  vector_tiers = [
+    ['sse2', _sse2_probe, [['-msse2']], 'HAVE_SSE2_INTRINSICS'],
+    ['avx2', _avx2_probe, [['-mavx2']], 'HAVE_AVX2_INTRINSICS'],
+    [
+      'avx512',
+      _avx512_probe,
+      [['-mavx512f', '-mavx512vl', '-mavx512bw', '-mavx512dq']],
+      'HAVE_AVX512_INTRINSICS',
+    ],
+  ]
+elif cpu_family in ['aarch64', 'arm']
+  vector_tiers = [
+    [
+      'neon',
+      _neon_probe,
+      cpu_family == 'arm' ? [
+        ['-mfpu=neon'],
+        ['-mfpu=neon', '-mfloat-abi=softfp'],
+      ] : [],
+      'HAVE_NEON_INTRINSICS',
+    ],
+  ]
+endif
+
+# tier name: its compiler flags, for the tiers that can be built.  The x86
+# tiers are cumulative: a wider one only where the one below it works.
+vector_flags = {}
+foreach _spec : vector_tiers
+  _tier = _spec[0]
+  if _tier in ['avx2', 'avx512'] and 'sse2' not in vector_flags
+    continue
+  endif
+  _flags = []
+  _ok = cc.compiles(
+    _spec[1],
+    name: _tier + ' intrinsics',
+  )
+  if not _ok and gcc_syntax
+    foreach _try : _spec[2]
+      if not _ok and cc.compiles(
+        _spec[1],
+        args: _try,
+        name: _tier + ' intrinsics with ' + ' '.join(_try),
+      )
+        _ok = true
+        _flags = _try
+      endif
+    endforeach
+  endif
+  if _ok
+    vector_flags += {
+      _tier: _flags,
+    }
+    cdata.set(_spec[3], 1)
+  endif
+endforeach
+
+# }}}
+
+# The lame program.  {{{
+
+tools_opt = get_option('tools')
+iconv_dep = dependency(
+  '',
+  required: false,
+)
+termcap_dep = dependency(
+  '',
+  required: false,
+)
+frontend_link_args = []
+if tools_opt.allowed()
+  # iconv, for ID3 tags in the locale's encoding (AM_ICONV).
+  iconv_dep = dependency(
+    'iconv',
+    required: false,
+  )
+  if iconv_dep.found()
+    cdata.set('HAVE_ICONV', 1)
+    _iconv_const_test = '''
+#include <iconv.h>
+size_t iconv(iconv_t, const char **, size_t *, char **, size_t *);
+int main(void) { return 0; }
+'''
+    cdata.set(
+      'ICONV_CONST',
+      cc.compiles(
+        _iconv_const_test,
+        dependencies: iconv_dep,
+        name: 'iconv() takes a const input buffer',
+      ) ? 'const' : '',
+    )
+  endif
+
+  # The termcap interface, from the first of termcap, curses and ncurses
+  # that provides it, as configure.ac probes it.
+  _termcap_test = '''
+#if defined(HAVE_NCURSES_TERMCAP_H)
+# include <ncurses/termcap.h>
+#elif defined(HAVE_TERMCAP_H)
+# include <termcap.h>
+#else
+# include <curses.h>
+# include <term.h>
+#endif
+int main(void) {
+    char termcap_buffer[2048];
+    char *area = termcap_buffer;
+    if (tgetent(termcap_buffer, "vt100") == 1) {
+        (void) tgetnum("li");
+        (void) tgetstr("ce", &area);
+    }
+    return 0;
+}
+'''
+  _termcap_args = []
+  foreach _h : ['ncurses/termcap.h', 'termcap.h']
+    if cdata.has('HAVE_' + _h.underscorify().to_upper())
+      _termcap_args += '-DHAVE_' + _h.underscorify().to_upper()
+    endif
+  endforeach
+  if host_machine.system() != 'windows'
+    foreach _lib : ['termcap', 'curses', 'ncurses']
+      if not termcap_dep.found()
+        _dep = cc.find_library(
+          _lib,
+          required: false,
+        )
+        if _dep.found() and cc.links(
+          _termcap_test,
+          args: _termcap_args,
+          dependencies: _dep,
+          name: 'termcap interface in -l' + _lib,
+        )
+          termcap_dep = _dep
+          cdata.set('HAVE_TERMCAP', 1)
+        endif
+      endif
+    endforeach
+  endif
+
+  # MinGW's Unicode command line: wmain.
+  if host_machine.system() == 'windows' and gcc_syntax
+    frontend_link_args += '-municode'
+  endif
+endif
+
+# }}}
 
 configure_file(
   input: 'config.h.meson',
@@ -267,17 +406,20 @@ subdir('include/lame')
 lameinc = include_directories('include')
 confinc = include_directories('.')
 
-m_dep = cc.find_library(
-  'm',
-  required: false,
-)
-
 windows = import('windows')
 
-if build_decoder
-  subdir('mpglib')
-endif
 subdir('libmp3lame')
-if curses_dep.found()
+if tools_opt.allowed()
   subdir('frontend')
 endif
+
+
+summary(
+  {
+    'Vector routines': vector_flags.keys().length() > 0 ? ' '.join(
+      vector_flags.keys(),
+    ) : 'none',
+    'libmpg123 decoder': mpg123_dep.found(),
+  },
+  section: 'LAME',
+)
