@@ -3368,6 +3368,14 @@
       "2.5.0-1"
     ]
   },
+  "mpg123": {
+    "dependency_names": [
+      "libmpg123"
+    ],
+    "versions": [
+      "1.34.1-1"
+    ]
+  },
   "msgpackc-cxx": {
     "dependency_names": [
       "msgpack-cxx"
