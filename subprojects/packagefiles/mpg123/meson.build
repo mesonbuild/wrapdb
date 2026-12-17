@@ -278,20 +278,17 @@ if is_windows
 endif
 
 # Export the API, ^mpg123_, as the autotools build does with libtool's
-# -export-symbols-regex.  Neither upstream build marks a DLL's exports:
-# with MSVC, mpg123.h's MPG123_EXPORT does, plus /EXPORT for the three
-# functions it leaves unmarked; MinGW's linker exports everything.
-# The arguments for the shared library only.
+# -export-symbols-regex.  A DLL exports the functions mpg123.h marks with
+# MPG123_EXPORT (BUILD_MPG123_DLL) and the three it leaves unmarked
+# (libmpg123.def); without either, MinGW's linker would export every
+# function.  shared_args is for the shared library only.
 shared_args = []
 lib_link_args = []
-if host_machine.system() == 'darwin'
-  lib_link_args += '-Wl,-exported_symbol,_mpg123_*'
-elif cc.get_argument_syntax() == 'msvc'
+if is_windows
   shared_args += '-DBUILD_MPG123_DLL'
-  foreach f : ['mpg123_distversion', 'mpg123_libversion', 'mpg123_position64']
-    lib_link_args += '/EXPORT:' + f
-  endforeach
-elif not is_windows
+elif host_machine.system() == 'darwin'
+  lib_link_args += '-Wl,-exported_symbol,_mpg123_*'
+else
   mpg123_map = configure_file(
     output: 'libmpg123.map',
     command: [
@@ -331,11 +328,16 @@ shared_kwargs = {
   'version': mpg123_libversion,
   'soversion': mpg123_soversion,
 }
+if is_windows
+  shared_kwargs += {
+    'vs_module_defs': 'libmpg123.def',
+  }
+endif
 
 # With default_library=both, dependency('libmpg123', static: true) gives
 # the static library and static: false the shared one; without static:,
 # the one default_both_libraries (Meson 1.6) asks for.  Programs using
-# the DLL import its functions (LINK_MPG123_DLL); with MSVC the static
+# the DLL import its functions (LINK_MPG123_DLL); on Windows the static
 # library is compiled again without the DLL's exports (BUILD_MPG123_DLL).
 default_library = get_option('default_library')
 build_both = default_library == 'both'
