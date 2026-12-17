@@ -4,7 +4,7 @@ set -e
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
 # Node.js version should bundle OpenSSL of matching version to one specified in wrap file
-node_version=v22.23.3
+node_version=v27.0.0-alpha.0.2.0
 openssl_version="$OPENSSL_VERSION"
 
 if [ -z "$openssl_version" ]; then
@@ -23,6 +23,12 @@ patch -u config/generate_gypi.pl -i ../../../generate_gypi.pl.patch
 # Copy `meson.build` template file
 cp ../../../meson.build.tmpl config/
 
+# Node.js configures OpenSSL against its own bundled zlib/brotli/zstd to get TLS
+# certificate compression. We do not ship those libraries, so configure without
+# any compression support instead, which is also what Node.js used to do.
+sed -i -E 's|^COPTS[[:space:]]*=.*|COPTS = no-tests no-comp no-shared no-afalgeng enable-ssl-trace enable-fips|' config/Makefile
+sed -i -E '/--with-(zlib|brotli|zstd)-include/d' config/Makefile
+
 # Swap bundled OpenSSL in Node.js with upstream
 rm -rf openssl
 git clone --depth 1 --branch "openssl-$openssl_version" https://github.com/openssl/openssl.git
@@ -30,16 +36,19 @@ git clone --depth 1 --branch "openssl-$openssl_version" https://github.com/opens
 python3 ../../../generate_def.py --fixup-crypto < openssl/util/libcrypto.num > ../../../crypto.def
 python3 ../../../generate_def.py < openssl/util/libssl.num > ../../../ssl.def
 
-rm -rf config/archs
+rm -rf config/archs config/common
 LANG=C make -C config
 
-# Copy generated files back into correct place
+# Copy generated files back into correct place. `config/common` holds the
+# generated files that are identical for every arch, the rest lives in
+# `config/archs/<arch>/<asm>`
 cmd='mkdir -p ../../../generated-$(dirname "$1"); cp "$1" ../../../generated-"$1"'
-find config/archs -name 'meson.build' -exec sh -c "$cmd" _ignored {} \;
-find config/archs -name '*.asm' -exec sh -c "$cmd" _ignored {} \;
-find config/archs -name '*.c' -exec sh -c "$cmd" _ignored {} \;
-find config/archs -name '*.h' -exec sh -c "$cmd" _ignored {} \;
-find config/archs -iname '*.s' -exec sh -c "$cmd" _ignored {} \;
+find config/archs config/common -name 'meson.build' -exec sh -c "$cmd" _ignored {} \;
+find config/archs config/common -name '*.asm' -exec sh -c "$cmd" _ignored {} \;
+find config/archs config/common -name '*.c' -exec sh -c "$cmd" _ignored {} \;
+find config/archs config/common -name '*.h' -exec sh -c "$cmd" _ignored {} \;
+find config/archs config/common -name '*.inc' -exec sh -c "$cmd" _ignored {} \;
+find config/archs config/common -iname '*.s' -exec sh -c "$cmd" _ignored {} \;
 
 # AIX is not supported by Meson
 rm -rf ../../../generated-config/archs/aix*
