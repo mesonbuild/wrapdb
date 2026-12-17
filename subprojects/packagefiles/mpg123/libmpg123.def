@@ -1,0 +1,6 @@
+; The API functions mpg123.h does not mark with MPG123_EXPORT.  The
+; DLL exports these and the marked ones: ^mpg123_, as libtool does.
+EXPORTS
+    mpg123_distversion
+    mpg123_libversion
+    mpg123_position64

@@ -1,0 +1,9 @@
+[wrap-file]
+directory = mpg123-1.34.1
+source_url = https://www.mpg123.de/download/mpg123-1.34.1.tar.bz2
+source_filename = mpg123-1.34.1.tar.bz2
+source_hash = e96ff1978a60511fa2e23c06bcd056d81f57e2a11de7d3dcbbaca71975fcb0ad
+patch_directory = mpg123
+
+[provide]
+dependency_names = libmpg123
