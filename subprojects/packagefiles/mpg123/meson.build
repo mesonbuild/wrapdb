@@ -281,16 +281,16 @@ endif
 # -export-symbols-regex.  Neither upstream build marks a DLL's exports:
 # with MSVC, mpg123.h's MPG123_EXPORT does, plus /EXPORT for the three
 # functions it leaves unmarked; MinGW's linker exports everything.
+# The arguments for the shared library only.
+shared_args = []
 lib_link_args = []
 if host_machine.system() == 'darwin'
   lib_link_args += '-Wl,-exported_symbol,_mpg123_*'
 elif cc.get_argument_syntax() == 'msvc'
-  if get_option('default_library') != 'static'
-    lib_args += '-DBUILD_MPG123_DLL'
-    foreach f : ['mpg123_distversion', 'mpg123_libversion', 'mpg123_position64']
-      lib_link_args += '/EXPORT:' + f
-    endforeach
-  endif
+  shared_args += '-DBUILD_MPG123_DLL'
+  foreach f : ['mpg123_distversion', 'mpg123_libversion', 'mpg123_position64']
+    lib_link_args += '/EXPORT:' + f
+  endforeach
 elif not is_windows
   mpg123_map = configure_file(
     output: 'libmpg123.map',
@@ -314,7 +314,6 @@ if is_windows
   lib_deps += cc.find_library('shlwapi')
 endif
 
-# Export only the API (^mpg123_), as the autotools build does.
 incs = include_directories(
   '.',
   'src',
@@ -322,29 +321,103 @@ incs = include_directories(
   'src/libmpg123',
   'src/compat',
 )
+lib_kwargs = {
+  'include_directories': incs,
+  'dependencies': lib_deps,
+  'install': true,
+}
+shared_kwargs = {
+  'link_args': lib_link_args,
+  'version': mpg123_libversion,
+  'soversion': mpg123_soversion,
+}
 
-libmpg123 = library(
-  'mpg123',
-  lib_sources + platform_sources,
-  c_args: lib_args,
-  link_args: lib_link_args,
-  include_directories: incs,
-  dependencies: lib_deps,
-  version: mpg123_libversion,
-  soversion: mpg123_soversion,
-  install: true,
-)
+# With default_library=both, dependency('libmpg123', static: true) gives
+# the static library and static: false the shared one; without static:,
+# the one default_both_libraries (Meson 1.6) asks for.  Programs using
+# the DLL import its functions (LINK_MPG123_DLL); with MSVC the static
+# library is compiled again without the DLL's exports (BUILD_MPG123_DLL).
+default_library = get_option('default_library')
+build_both = default_library == 'both'
+both_prefer_static = false
+if build_both and meson.version().version_compare('>=1.6.0')
+  both_prefer_static = get_option('default_both_libraries') == 'static'
+endif
+split_static = shared_args.length() > 0
+shared_dep_args = is_windows ? ['-DLINK_MPG123_DLL'] : []
+
+if build_both
+  libmpg123 = shared_library(
+    'mpg123',
+    lib_sources + platform_sources,
+    c_args: lib_args + shared_args,
+    kwargs: lib_kwargs + shared_kwargs,
+  )
+  libmpg123_static = static_library(
+    'mpg123',
+    split_static ? lib_sources + platform_sources : [],
+    objects: split_static ? [] : libmpg123.extract_all_objects(
+      recursive: false,
+    ),
+    c_args: lib_args,
+    kwargs: lib_kwargs,
+  )
+else
+  libmpg123 = library(
+    'mpg123',
+    lib_sources + platform_sources,
+    c_args: lib_args + (default_library == 'shared' ? shared_args : []),
+    kwargs: lib_kwargs + shared_kwargs,
+  )
+endif
 
 install_headers('src/include/mpg123.h', 'src/include/fmt123.h')
 
-mpg123_dep = declare_dependency(
-  link_with: libmpg123,
-  include_directories: include_directories('src/include'),
-  compile_args: is_windows and get_option('default_library') == 'shared' ? [
-    '-DLINK_MPG123_DLL',
-  ] : [],
-)
-meson.override_dependency('libmpg123', mpg123_dep)
+mpg123_inc = include_directories('src/include')
+if build_both
+  mpg123_shared_dep = declare_dependency(
+    link_with: libmpg123,
+    include_directories: mpg123_inc,
+    compile_args: shared_dep_args,
+  )
+  mpg123_static_dep = declare_dependency(
+    link_with: libmpg123_static,
+    include_directories: mpg123_inc,
+  )
+  # The first override also answers dependency() without static:.
+  if both_prefer_static
+    mpg123_dep = mpg123_static_dep
+    meson.override_dependency(
+      'libmpg123',
+      mpg123_static_dep,
+      static: true,
+    )
+    meson.override_dependency(
+      'libmpg123',
+      mpg123_shared_dep,
+      static: false,
+    )
+  else
+    mpg123_dep = mpg123_shared_dep
+    meson.override_dependency(
+      'libmpg123',
+      mpg123_shared_dep,
+      static: false,
+    )
+    meson.override_dependency(
+      'libmpg123',
+      mpg123_static_dep,
+      static: true,
+    )
+  endif
+else
+  mpg123_dep = declare_dependency(
+    link_with: libmpg123,
+    include_directories: mpg123_inc,
+    compile_args: default_library == 'shared' ? shared_dep_args : [],
+  )
+  meson.override_dependency('libmpg123', mpg123_dep)
+endif
 
 pkg = import('pkgconfig')
 pkg.generate(
