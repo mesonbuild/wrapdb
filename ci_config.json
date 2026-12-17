@@ -327,6 +327,23 @@
     ],
     "fatal_warnings": false
   },
+  "easy-dbuspp": {
+    "build_on": {
+      "msys2": false,
+      "windows": false
+    },
+    "alpine_packages": [
+      "glib-dev",
+      "dbus"
+    ],
+    "debian_packages": [
+      "libglib2.0-dev",
+      "dbus"
+    ],
+    "brew_packages": [
+      "dbus"
+    ]
+  },
   "enlog": {
     "build_options": [
       "enlog:color=true",
