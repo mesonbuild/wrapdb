@@ -6,7 +6,7 @@ project(
   'mpg123',
   'c',
   version: '1.34.1',
-  meson_version: '>=0.60.0',
+  meson_version: '>=0.63.0',
   license: 'LGPL-2.1-only',
   default_options: ['c_std=c99', 'warning_level=0'],
 )
