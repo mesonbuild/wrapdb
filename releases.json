@@ -2077,10 +2077,11 @@
   },
   "lame": {
     "dependency_names": [
-      "mp3lame",
-      "mpglib"
+      "lame",
+      "mp3lame"
     ],
     "versions": [
+      "4.1-1",
       "3.100-11",
       "3.100-10",
       "3.100-9",

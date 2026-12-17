@@ -1,10 +1,9 @@
 [wrap-file]
-directory = lame-3.100
-source_url = https://downloads.sourceforge.net/project/lame/lame/3.100/lame-3.100.tar.gz
-source_filename = lame-3.100.tar.gz
-source_hash = ddfe36cab873794038ae2c1210557ad34857a4b6bdc515785d1da9e175b1da1e
+directory = lame-4.1
+source_url = https://downloads.sourceforge.net/project/lame/lame/4.1/lame-4.1.tar.gz
+source_filename = lame-4.1.tar.gz
+source_hash = 9e429838b6f7d222c1c8b13aba22adf51a3dbb5e85ef835a1a9dc3d17967bb11
 patch_directory = lame
 
 [provide]
-mp3lame = lame_dep
-mpglib = mpglib_dep
+dependency_names = mp3lame, lame

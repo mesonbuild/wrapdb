@@ -1,4 +1,4 @@
-/* config.h.in.  Generated from configure.in by autoheader.  */
+/* config.h.meson: LAME 4.1's config.h.in, with each #undef made a #mesondefine. */
 
 
 #ifndef LAME_CONFIG_H
@@ -11,29 +11,26 @@
 /* Define if building universal (internal helper macro) */
 #mesondefine AC_APPLE_UNIVERSAL_BUILD
 
-/* Define to one of `_getb67', `GETB67', `getb67' for Cray-2 and Cray-YMP
-   systems. This function is required for `alloca.c' support on those systems.
-   */
-#mesondefine CRAY_STACKSEG_END
-
-/* Define to 1 if using `alloca.c'. */
+/* Define to 1 if using 'alloca.c'. */
 #mesondefine C_ALLOCA
 
 /* alot of debug output */
 #mesondefine DEBUG
 
-/* allow to compute a more accurate replaygain value */
-#mesondefine DECODE_ON_THE_FLY
-
-/* double is faster than float on Alpha */
-#mesondefine FLOAT
-
-/* Define to 1 if you have `alloca', as a function or macro. */
+/* Define to 1 if you have 'alloca', as a function or macro. */
 #mesondefine HAVE_ALLOCA
 
-/* Define to 1 if you have <alloca.h> and it should be used (not on Ultrix).
-   */
+/* Define to 1 if <alloca.h> works. */
 #mesondefine HAVE_ALLOCA_H
+
+/* Define to 1 if you have the <asm/hwcap.h> header file. */
+#mesondefine HAVE_ASM_HWCAP_H
+
+/* Define if AVX2 intrinsics work. */
+#mesondefine HAVE_AVX2_INTRINSICS
+
+/* Define if AVX-512 intrinsics work. */
+#mesondefine HAVE_AVX512_INTRINSICS
 
 /* Define to 1 if you have the <dlfcn.h> header file. */
 #mesondefine HAVE_DLFCN_H
@@ -41,13 +38,28 @@
 /* we link against libefence */
 #mesondefine HAVE_EFENCE
 
+/* Define to 1 if you have the 'elf_aux_info' function. */
+#mesondefine HAVE_ELF_AUX_INFO
+
 /* Define to 1 if you have the <errno.h> header file. */
 #mesondefine HAVE_ERRNO_H
 
 /* Define to 1 if you have the <fcntl.h> header file. */
 #mesondefine HAVE_FCNTL_H
 
-/* Define to 1 if you have the `gettimeofday' function. */
+/* Define to 1 if you have the 'feenableexcept' function. */
+#mesondefine HAVE_FEENABLEEXCEPT
+
+/* Define to 1 if you have the <fenv.h> header file. */
+#mesondefine HAVE_FENV_H
+
+/* Define to 1 if you have the <fpu_control.h> header file. */
+#mesondefine HAVE_FPU_CONTROL_H
+
+/* Define to 1 if you have the 'getauxval' function. */
+#mesondefine HAVE_GETAUXVAL
+
+/* Define to 1 if you have the 'gettimeofday' function. */
 #mesondefine HAVE_GETTIMEOFDAY
 
 /* Define if you have the iconv() function and it works. */
@@ -65,43 +77,11 @@
 	typedef double ieee754_float64_t;
 #endif
 
-/* system has 80 bit floats */
-#mesondefine HAVE_IEEE854_FLOAT80
-
-/* add ieee854_float80_t type */
-#mesondefine HAVE_IEEE854_FLOAT80_T
-#ifndef HAVE_IEEE854_FLOAT80_T
-	typedef long double ieee854_float80_t;
-#endif
-
-/* add int16_t type */
-#mesondefine HAVE_INT16_T
-#ifndef HAVE_INT16_T
-	typedef short int16_t;
-#endif
-
-/* add int32_t type */
-#mesondefine HAVE_INT32_T
-#ifndef HAVE_INT32_T
-#mesondefine A_INT32_T
-	typedef A_INT32_T int32_t;
-#endif
-
-/* add int64_t type */
-#mesondefine HAVE_INT64_T
-#ifndef HAVE_INT64_T
-#mesondefine A_INT64_T
-	typedef A_INT64_T int64_t;
-#endif
-
-/* add int8_t type */
-#mesondefine HAVE_INT8_T
-#ifndef HAVE_INT8_T
-	typedef char int8_t;
-#endif
-
 /* Define to 1 if you have the <inttypes.h> header file. */
 #mesondefine HAVE_INTTYPES_H
+
+/* Define to 1 if you have the <langinfo.h> header file. */
+#mesondefine HAVE_LANGINFO_H
 
 /* Define to 1 if you have the <limits.h> header file. */
 #mesondefine HAVE_LIMITS_H
@@ -113,27 +93,39 @@
    than `double'. */
 #mesondefine HAVE_LONG_DOUBLE
 
-/* Define to 1 if the type `long double' works and has more range or precision
-   than `double'. */
+/* Define to 1 if the type 'long double' works and has more range or precision
+   than 'double'. */
 #mesondefine HAVE_LONG_DOUBLE_WIDER
 
-/* Define to 1 if you have the <memory.h> header file. */
-#mesondefine HAVE_MEMORY_H
+/* Define to 1 if you have the <machine/elf.h> header file. */
+#mesondefine HAVE_MACHINE_ELF_H
 
-/* build with mpglib support */
-#mesondefine HAVE_MPGLIB
+/* Define to 1 if you have the <minix/config.h> header file. */
+#mesondefine HAVE_MINIX_CONFIG_H
 
-/* have nasm */
-#mesondefine HAVE_NASM
+/* set to 1 if you have libmpg123 */
+#mesondefine HAVE_MPG123
 
 /* Define to 1 if you have the <ncurses/termcap.h> header file. */
 #mesondefine HAVE_NCURSES_TERMCAP_H
 
-/* Define to 1 if you have the `socket' function. */
+/* Define if ARM NEON intrinsics work. */
+#mesondefine HAVE_NEON_INTRINSICS
+
+/* Define to 1 if you have the 'nl_langinfo' function. */
+#mesondefine HAVE_NL_LANGINFO
+
+/* Define if socket, getaddrinfo and inet_ntop are usable */
 #mesondefine HAVE_SOCKET
+
+/* Define if SSE2 intrinsics work. */
+#mesondefine HAVE_SSE2_INTRINSICS
 
 /* Define to 1 if you have the <stdint.h> header file. */
 #mesondefine HAVE_STDINT_H
+
+/* Define to 1 if you have the <stdio.h> header file. */
+#mesondefine HAVE_STDIO_H
 
 /* Define to 1 if you have the <stdlib.h> header file. */
 #mesondefine HAVE_STDLIB_H
@@ -144,8 +136,17 @@
 /* Define to 1 if you have the <string.h> header file. */
 #mesondefine HAVE_STRING_H
 
-/* Define to 1 if you have the `strtol' function. */
+/* Define to 1 if you have the 'strnlen' function. */
+#mesondefine HAVE_STRNLEN
+
+/* Define to 1 if you have the 'strtol' function. */
 #mesondefine HAVE_STRTOL
+
+/* Define to 1 if you have the 'sysctlbyname' function. */
+#mesondefine HAVE_SYSCTLBYNAME
+
+/* Define to 1 if you have the <sys/auxv.h> header file. */
+#mesondefine HAVE_SYS_AUXV_H
 
 /* Define to 1 if you have the <sys/soundcard.h> header file. */
 #mesondefine HAVE_SYS_SOUNDCARD_H
@@ -159,46 +160,35 @@
 /* Define to 1 if you have the <sys/types.h> header file. */
 #mesondefine HAVE_SYS_TYPES_H
 
+/* Define to 1 if you have the <sys/utime.h> header file. */
+#mesondefine HAVE_SYS_UTIME_H
+
 /* have termcap */
 #mesondefine HAVE_TERMCAP
 
 /* Define to 1 if you have the <termcap.h> header file. */
 #mesondefine HAVE_TERMCAP_H
 
-/* add uint16_t type */
-#mesondefine HAVE_UINT16_T
-#ifndef HAVE_UINT16_T
-	typedef unsigned short uint16_t;
-#endif
-
-/* add uint32_t type */
-#mesondefine HAVE_UINT32_T
-#ifndef HAVE_UINT32_T
-#mesondefine A_UINT32_T
-	typedef A_UINT32_T uint32_t;
-#endif
-
-/* add uint64_t type */
-#mesondefine HAVE_UINT64_T
-#ifndef HAVE_UINT64_T
-#mesondefine A_UINT64_T
-	typedef A_UINT64_T uint64_t;
-#endif
-
-/* add uint8_t type */
-#mesondefine HAVE_UINT8_T
-#ifndef HAVE_UINT8_T
-	typedef unsigned char uint8_t;
-#endif
-
 /* Define to 1 if you have the <unistd.h> header file. */
 #mesondefine HAVE_UNISTD_H
 
-/* Define if SSE intrinsics work. */
-#mesondefine HAVE_XMMINTRIN_H
+/* Define to 1 if you have the 'utime' function. */
+#mesondefine HAVE_UTIME
+
+/* Define to 1 if you have the <utime.h> header file. */
+#mesondefine HAVE_UTIME_H
+
+/* Define to 1 if the build generates libmp3lame/vcsrevision.h. */
+#mesondefine HAVE_VCSREVISION_H
+
+/* Define to 1 if you have the <wchar.h> header file. */
+#mesondefine HAVE_WCHAR_H
 
 /* Define as const if the declaration of iconv() needs const. */
 #mesondefine ICONV_CONST
+
+/* Define to offer IPv6 destinations as well as IPv4 ones */
+#mesondefine IPV6
 
 /* requested by Frank, seems to be temporary needed for a smooth transition */
 #mesondefine LAME_LIBRARY_BUILD
@@ -208,9 +198,6 @@
 
 /* Define to the sub-directory where libtool stores uninstalled libraries. */
 #mesondefine LT_OBJDIR
-
-/* use MMX version of choose_table */
-#mesondefine MMX_choose_table
 
 /* build without hooks for analyzer */
 #mesondefine NOANALYSIS
@@ -236,39 +223,6 @@
 /* Define to the version of this package. */
 #mesondefine PACKAGE_VERSION
 
-/* The size of `double', as computed by sizeof. */
-#mesondefine SIZEOF_DOUBLE
-
-/* The size of `float', as computed by sizeof. */
-#mesondefine SIZEOF_FLOAT
-
-/* The size of `int', as computed by sizeof. */
-#mesondefine SIZEOF_INT
-
-/* The size of `long', as computed by sizeof. */
-#mesondefine SIZEOF_LONG
-
-/* The size of `long double', as computed by sizeof. */
-#mesondefine SIZEOF_LONG_DOUBLE
-
-/* The size of `long long', as computed by sizeof. */
-#mesondefine SIZEOF_LONG_LONG
-
-/* The size of `short', as computed by sizeof. */
-#mesondefine SIZEOF_SHORT
-
-/* The size of `unsigned int', as computed by sizeof. */
-#mesondefine SIZEOF_UNSIGNED_INT
-
-/* The size of `unsigned long', as computed by sizeof. */
-#mesondefine SIZEOF_UNSIGNED_LONG
-
-/* The size of `unsigned long long', as computed by sizeof. */
-#mesondefine SIZEOF_UNSIGNED_LONG_LONG
-
-/* The size of `unsigned short', as computed by sizeof. */
-#mesondefine SIZEOF_UNSIGNED_SHORT
-
 /* If using the C implementation of alloca, define if you know the
    direction of stack growth for your system; otherwise it will be
    automatically deduced at runtime.
@@ -277,37 +231,114 @@
 	STACK_DIRECTION = 0 => direction of growth unknown */
 #mesondefine STACK_DIRECTION
 
-/* Define to 1 if you have the ANSI C header files. */
+/* Define to 1 if all of the C89 standard headers exist (not just the ones
+   required in a freestanding environment). This macro is provided for
+   backward compatibility; new code need not use it. */
 #mesondefine STDC_HEADERS
 
 /* IEEE754 compatible machine */
 #mesondefine TAKEHIRO_IEEE754_HACK
 
-/* Define to 1 if you can safely include both <sys/time.h> and <time.h>. */
+/* Define to 1 if you can safely include both <sys/time.h> and <time.h>. This
+   macro is obsolete. */
 #mesondefine TIME_WITH_SYS_TIME
 
 /* faster log implementation with less but enough precission */
 #mesondefine USE_FAST_LOG
 
-/* Enable extensions on AIX 3, Interix.  */
+/* Enable extensions on AIX, Interix, z/OS.  */
 #ifndef _ALL_SOURCE
 #mesondefine _ALL_SOURCE
+#endif
+/* Enable extensions on Cosmopolitan Libc. */
+#ifndef _COSMO_SOURCE
+#mesondefine _COSMO_SOURCE
+#endif
+/* Enable general extensions on macOS.  */
+#ifndef _DARWIN_C_SOURCE
+#mesondefine _DARWIN_C_SOURCE
+#endif
+/* Enable general extensions on Solaris.  */
+#ifndef __EXTENSIONS__
+#mesondefine __EXTENSIONS__
 #endif
 /* Enable GNU extensions on systems that have them.  */
 #ifndef _GNU_SOURCE
 #mesondefine _GNU_SOURCE
 #endif
-/* Enable threading extensions on Solaris.  */
+/* Enable X/Open compliant socket functions that do not require linking
+   with -lxnet on HP-UX 11.11.  */
+#ifndef _HPUX_ALT_XOPEN_SOCKET_API
+#mesondefine _HPUX_ALT_XOPEN_SOCKET_API
+#endif
+/* Identify the host operating system as Minix.
+   This macro does not affect the system headers' behavior.
+   A future release of Autoconf may stop defining this macro.  */
+#ifndef _MINIX
+#mesondefine _MINIX
+#endif
+/* Enable general extensions on NetBSD.
+   Enable NetBSD compatibility extensions on Minix.  */
+#ifndef _NETBSD_SOURCE
+#mesondefine _NETBSD_SOURCE
+#endif
+/* Enable OpenBSD compatibility extensions on NetBSD.
+   Oddly enough, this does nothing on OpenBSD.  */
+#ifndef _OPENBSD_SOURCE
+#mesondefine _OPENBSD_SOURCE
+#endif
+/* Define to 1 if needed for POSIX-compatible behavior.  */
+#ifndef _POSIX_SOURCE
+#mesondefine _POSIX_SOURCE
+#endif
+/* Define to 2 if needed for POSIX-compatible behavior.  */
+#ifndef _POSIX_1_SOURCE
+#mesondefine _POSIX_1_SOURCE
+#endif
+/* Enable POSIX-compatible threading on Solaris.  */
 #ifndef _POSIX_PTHREAD_SEMANTICS
 #mesondefine _POSIX_PTHREAD_SEMANTICS
+#endif
+/* Enable extensions specified by ISO/IEC TS 18661-5:2014.  */
+#ifndef __STDC_WANT_IEC_60559_ATTRIBS_EXT__
+#mesondefine __STDC_WANT_IEC_60559_ATTRIBS_EXT__
+#endif
+/* Enable extensions specified by ISO/IEC TS 18661-1:2014.  */
+#ifndef __STDC_WANT_IEC_60559_BFP_EXT__
+#mesondefine __STDC_WANT_IEC_60559_BFP_EXT__
+#endif
+/* Enable extensions specified by ISO/IEC TS 18661-2:2015.  */
+#ifndef __STDC_WANT_IEC_60559_DFP_EXT__
+#mesondefine __STDC_WANT_IEC_60559_DFP_EXT__
+#endif
+/* Enable extensions specified by C23 Annex F.  */
+#ifndef __STDC_WANT_IEC_60559_EXT__
+#mesondefine __STDC_WANT_IEC_60559_EXT__
+#endif
+/* Enable extensions specified by ISO/IEC TS 18661-4:2015.  */
+#ifndef __STDC_WANT_IEC_60559_FUNCS_EXT__
+#mesondefine __STDC_WANT_IEC_60559_FUNCS_EXT__
+#endif
+/* Enable extensions specified by C23 Annex H and ISO/IEC TS 18661-3:2015.  */
+#ifndef __STDC_WANT_IEC_60559_TYPES_EXT__
+#mesondefine __STDC_WANT_IEC_60559_TYPES_EXT__
+#endif
+/* Enable extensions specified by ISO/IEC TR 24731-2:2010.  */
+#ifndef __STDC_WANT_LIB_EXT2__
+#mesondefine __STDC_WANT_LIB_EXT2__
+#endif
+/* Enable extensions specified by ISO/IEC 24747:2009.  */
+#ifndef __STDC_WANT_MATH_SPEC_FUNCS__
+#mesondefine __STDC_WANT_MATH_SPEC_FUNCS__
 #endif
 /* Enable extensions on HP NonStop.  */
 #ifndef _TANDEM_SOURCE
 #mesondefine _TANDEM_SOURCE
 #endif
-/* Enable general extensions on Solaris.  */
-#ifndef __EXTENSIONS__
-#mesondefine __EXTENSIONS__
+/* Enable X/Open extensions.  Define to 500 only if necessary
+   to make mbstate_t available.  */
+#ifndef _XOPEN_SOURCE
+#mesondefine _XOPEN_SOURCE
 #endif
 
 
@@ -325,47 +356,38 @@
 # endif
 #else
 # ifndef WORDS_BIGENDIAN
-#  undef WORDS_BIGENDIAN
+#mesondefine WORDS_BIGENDIAN
 # endif
-#endif
-
-/* Enable large inode numbers on Mac OS X 10.5.  */
-#ifndef _DARWIN_USE_64_BIT_INODE
-# define _DARWIN_USE_64_BIT_INODE 1
 #endif
 
 /* Number of bits in a file offset, on hosts where this is settable. */
 #mesondefine _FILE_OFFSET_BITS
 
-/* Define for large files, on AIX-style hosts. */
+/* Define to 1 on platforms where this makes off_t a 64-bit type. */
 #mesondefine _LARGE_FILES
 
-/* Define to 1 if on MINIX. */
-#mesondefine _MINIX
-
-/* Define to 2 if the system does not provide POSIX.1 features except with
-   this defined. */
-#mesondefine _POSIX_1_SOURCE
-
-/* Define to 1 if you need to in order for `stat' and other things to work. */
-#mesondefine _POSIX_SOURCE
+/* Number of bits in time_t, on hosts where this is settable. */
+#mesondefine _TIME_BITS
 
 /* we're on DEC Alpha */
 #mesondefine __DECALPHA__
 
+/* Define to 1 on platforms where this makes time_t a 64-bit type. */
+#mesondefine __MINGW_USE_VC2005_COMPAT
+
 /* work around a glibc bug */
 #mesondefine __NO_MATH_INLINES
 
-/* Define to empty if `const' does not conform to ANSI C. */
+/* Define to empty if 'const' does not conform to ANSI C. */
 #mesondefine const
 
-/* Define to `__inline__' or `__inline' if that's what the C compiler
+/* Define to '__inline__' or '__inline' if that's what the C compiler
    calls it, or to nothing if 'inline' is not supported under any name.  */
 #ifndef __cplusplus
 #mesondefine inline
 #endif
 
-/* Define to `unsigned int' if <sys/types.h> does not define. */
+/* Define as 'unsigned int' if <stddef.h> doesn't define. */
 #mesondefine size_t
 
 #endif /* LAME_CONFIG_H */

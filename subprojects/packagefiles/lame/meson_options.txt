@@ -1,16 +1,10 @@
 option(
     'decoder',
-    type: 'boolean',
-    value: true,
-    description: 'Build the mpg123 decoder',
-)
-option(
-    'iconv',
     type: 'feature',
-    description: 'Build tools with iconv support',
+    description: 'MP3 decoding (the hip_* functions and MP3 input to lame) with libmpg123 >= 1.26.0',
 )
 option(
     'tools',
     type: 'feature',
-    description: 'Build command-line tools',
+    description: 'Build the lame program',
 )
