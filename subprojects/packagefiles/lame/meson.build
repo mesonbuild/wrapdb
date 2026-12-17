@@ -181,6 +181,30 @@ if mpg123_dep.found()
   cdata.set('HAVE_MPG123', 1)
 endif
 
+# With default_library=both, dependency('mp3lame', static: true) gives
+# the static library and static: false the shared one, each linking the
+# same kind of libmpg123; without static:, the one default_both_libraries
+# (Meson 1.6) asks for.
+build_both = get_option('default_library') == 'both'
+both_prefer_static = false
+if build_both and meson.version().version_compare('>=1.6.0')
+  both_prefer_static = get_option('default_both_libraries') == 'static'
+endif
+mpg123_shared_dep = mpg123_dep
+mpg123_static_dep = mpg123_dep
+if build_both and mpg123_dep.found()
+  mpg123_shared_dep = dependency(
+    'libmpg123',
+    version: '>=1.26.0',
+    static: false,
+  )
+  mpg123_static_dep = dependency(
+    'libmpg123',
+    version: '>=1.26.0',
+    static: true,
+  )
+endif
+
 cdata.set_quoted('PACKAGE', meson.project_name())
 cdata.set_quoted('PACKAGE_NAME', meson.project_name())
 cdata.set_quoted('PACKAGE_TARNAME', meson.project_name())
