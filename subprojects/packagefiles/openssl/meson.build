@@ -361,6 +361,8 @@ if get_option('default_library') in ['shared', 'both']
     'crypto/thread/arch/thread_posix.c',
     'crypto/thread/arch/thread_none.c',
     'crypto/time.c',
+    'ssl/record/methods/ssl3_cbc.c',
+    'ssl/record/methods/tls_pad.c',
   ]
 endif
 
@@ -382,12 +384,33 @@ c_args += openssl_cflags
 
 include_directories += openssl_include_directories
 
+# add symbol versions if the linker understands them
+libcrypto_link_args = []
+libcrypto_link_depends = []
+libssl_link_args = []
+libssl_link_depends = []
+symbol_version_flag = '-Wl,--version-script=@0@'
+libcrypto_symbol_version_flag = symbol_version_flag.format(
+  meson.current_source_dir() / 'libcrypto.ld',
+)
+libssl_symbol_version_flag = symbol_version_flag.format(
+  meson.current_source_dir() / 'libssl.ld',
+)
+if compiler.has_link_argument(libssl_symbol_version_flag)
+  libcrypto_link_args += [libcrypto_symbol_version_flag]
+  libcrypto_link_depends += ['libcrypto.ld']
+  libssl_link_args += [libssl_symbol_version_flag]
+  libssl_link_depends += ['libssl.ld']
+endif
+
 libcrypto_lib = library(
   'crypto',
   dependencies: dependencies,
   sources: libcrypto_sources,
   include_directories: include_directories,
   c_args: c_args,
+  link_args: libcrypto_link_args,
+  link_depends: libcrypto_link_depends,
   vs_module_defs: 'crypto.def',
   install: true,
 )
@@ -405,6 +428,8 @@ libssl_lib = library(
   sources: libssl_sources,
   include_directories: include_directories,
   c_args: c_args,
+  link_args: libssl_link_args,
+  link_depends: libssl_link_depends,
   vs_module_defs: 'ssl.def',
   install: true,
 )

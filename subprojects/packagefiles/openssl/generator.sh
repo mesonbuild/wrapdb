@@ -33,6 +33,22 @@ python3 ../../../generate_def.py < openssl/util/libssl.num > ../../../ssl.def
 rm -rf config/archs
 LANG=C make -C config
 
+# generate version scripts for all platforms, check identity (they should be the same on every platform) and use one
+profiles=(config/archs/linux*/* config/archs/BSD-*/* config/archs/solaris*/*)
+reference_profile=${profiles[0]}
+for profile in "${profiles[@]}"; do
+  case "$profile" in
+    */linux*/*)  os=linux ;;
+    */BSD-*/*)   os=bsd-gcc ;;
+    */solaris*/*) os=solaris-gcc ;;
+  esac
+  for library in libcrypto libssl; do
+    perl -I"$profile" -Iopenssl/util/perl -Iopenssl/Configurations openssl/util/mkdef.pl --OS "$os" --type lib --name "$library" --ordinals "openssl/util/$library.num" > "$profile/$library.ld"
+    diff -u "$reference_profile/$library.ld" "$profile/$library.ld" >&2
+  done
+done
+cp "$reference_profile/libcrypto.ld" "$reference_profile/libssl.ld" ../../..
+
 # Copy generated files back into correct place
 cmd='mkdir -p ../../../generated-$(dirname "$1"); cp "$1" ../../../generated-"$1"'
 find config/archs -name 'meson.build' -exec sh -c "$cmd" _ignored {} \;
