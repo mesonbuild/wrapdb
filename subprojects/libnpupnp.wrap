@@ -1,8 +1,8 @@
 [wrap-file]
-directory = libnpupnp-6.3.2
-source_url = https://www.lesbonscomptes.com/upmpdcli/downloads/libnpupnp-6.3.2.tar.gz
-source_filename = libnpupnp-6.3.2.tar.gz
-source_hash = eedf9d9d05d048f88200d5226db065c16f7dcc2e3baefb0fed823185fa3fc024
+directory = libnpupnp-6.3.3
+source_url = https://www.lesbonscomptes.com/upmpdcli/downloads/libnpupnp-6.3.3.tar.gz
+source_filename = libnpupnp-6.3.3.tar.gz
+source_hash = 4cbe4fcb1c4e44c3d1124ed75ec0c201adb4c332fd79a969f2eef94c109bfa8e
 
 [provide]
 libnpupnp = libnpupnp_dep
