@@ -1,9 +1,9 @@
 [wrap-file]
-directory = apache-arrow-nanoarrow-0.9.0
-source_url = https://www.apache.org/dyn/closer.lua?action=download&filename=arrow/apache-arrow-nanoarrow-0.9.0/apache-arrow-nanoarrow-0.9.0.tar.gz
-source_fallback_url = https://github.com/apache/arrow-nanoarrow/releases/download/apache-arrow-nanoarrow-0.9.0/apache-arrow-nanoarrow-0.9.0.tar.gz
-source_filename = apache-arrow-nanoarrow-0.9.0.tar.gz
-source_hash = 801200a0e95e869d5c4bdeb5b535dba58551482bb782b7dc8bd599c8b6e8cacf
+directory = apache-arrow-nanoarrow-0.10.0
+source_url = https://www.apache.org/dyn/closer.lua?action=download&filename=arrow/apache-arrow-nanoarrow-0.10.0/apache-arrow-nanoarrow-0.10.0.tar.gz
+source_fallback_url = https://github.com/apache/arrow-nanoarrow/releases/download/apache-arrow-nanoarrow-0.10.0/apache-arrow-nanoarrow-0.10.0.tar.gz
+source_filename = apache-arrow-nanoarrow-0.10.0.tar.gz
+source_hash = 3320e2d5f03408d84626e386fd3265a6f318e897c25a2ebae2c7aebf2f80a2c8
 
 [provide]
 dependency_names = nanoarrow, nanoarrow-ipc
