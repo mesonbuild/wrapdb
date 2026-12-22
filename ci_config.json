@@ -1256,6 +1256,7 @@
     ]
   },
   "nanoarrow": {
+    "ignore_upstream_meson": "0.10.0",
     "build_options": [
       "nanoarrow:tests=enabled",
       "nanoarrow:ipc=enabled",
