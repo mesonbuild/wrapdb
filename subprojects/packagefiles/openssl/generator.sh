@@ -6,6 +6,9 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 # Node.js version should bundle OpenSSL of matching version to one specified in wrap file
 node_version=v27.0.0-alpha.0.2.0
 openssl_version="$OPENSSL_VERSION"
+# Generating the configs for every arch takes a long time, so generate it just
+# for the current one. Releases need all of them, so they leave this unset
+openssl_arch="$OPENSSL_ARCH"
 
 if [ -z "$openssl_version" ]; then
   openssl_version=$(grep 'directory = ' ../../openssl.wrap | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
@@ -37,7 +40,7 @@ python3 ../../../generate_def.py --fixup-crypto < openssl/util/libcrypto.num > .
 python3 ../../../generate_def.py < openssl/util/libssl.num > ../../../ssl.def
 
 rm -rf config/archs config/common
-LANG=C make -C config
+LANG=C make -C config $openssl_arch
 
 # Copy generated files back into correct place. `config/common` holds the
 # generated files that are identical for every arch, the rest lives in

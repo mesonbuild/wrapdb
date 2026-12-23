@@ -7,23 +7,7 @@ project(
   default_options: ['warning_level=1'],
 )
 
-# Make sure to generate configs in case they are not already
 fs = import('fs')
-if not fs.exists('generated-config')
-  message('Generating OpenSSL configs...')
-
-  if host_machine.system() != 'linux'
-    error('Generator only works on Linux, other platforms are not supported')
-  endif
-
-  bash = find_program('bash')
-  run_command(
-    bash,
-    'generator.sh',
-    check: true,
-    env: ['OPENSSL_VERSION=' + meson.project_version()],
-  )
-endif
 
 include_directories = [
   'include',
@@ -280,6 +264,28 @@ if asm == 'no-asm'
   message('OpenSSL is configured without ASM support')
 else
   message('OpenSSL is configured with ASM support')
+endif
+
+# Make sure the configs for this arch are generated in case they are not
+# already. Releases ship the configs for every arch, so this only happens when
+# building straight from the wrap sources
+if not fs.exists('generated-config/archs' / arch_subdir / asm)
+  message('Generating OpenSSL configs for ' + arch_subdir + '...')
+
+  if host_machine.system() != 'linux'
+    error('Generator only works on Linux, other platforms are not supported')
+  endif
+
+  bash = find_program('bash')
+  run_command(
+    bash,
+    'generator.sh',
+    check: true,
+    env: [
+      'OPENSSL_VERSION=' + meson.project_version(),
+      'OPENSSL_ARCH=' + arch_subdir,
+    ],
+  )
 endif
 
 subdir('generated-config/archs' / arch_subdir / asm)
