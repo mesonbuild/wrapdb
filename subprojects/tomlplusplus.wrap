@@ -1,9 +1,9 @@
 [wrap-file]
-directory = tomlplusplus-3.5.1
+directory = tomlplusplus-3.5.2
 
-source_url = https://github.com/marzer/tomlplusplus/archive/v3.5.1.tar.gz
-source_filename = tomlplusplus-3.5.1.tar.gz
-source_hash = 4821c769370a6489b6a37814f16f3769eee0f2e733a5c129d5d99e2515a95c2b
+source_url = https://github.com/marzer/tomlplusplus/archive/v3.5.2.tar.gz
+source_filename = tomlplusplus-3.5.2.tar.gz
+source_hash = d1fda591467cdf06f61ccf977cafca726c23a383445cbf3c41c1ba2457d6af17
 
 [provide]
 dependency_names = tomlplusplus
