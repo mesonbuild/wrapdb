@@ -1,8 +1,8 @@
 [wrap-file]
-directory = quickjs-0.17.0
-source_url = https://github.com/quickjs-ng/quickjs/archive/refs/tags/v0.17.0.tar.gz
-source_filename = quickjs-ng-0.17.0.tar.gz
-source_hash = 559bc4c420475e55c7ab4510adbc562f55d7524d75e8e89d79ce4bb02f5687d9
+directory = quickjs-0.19.0
+source_url = https://github.com/quickjs-ng/quickjs/archive/refs/tags/v0.19.0.tar.gz
+source_filename = quickjs-ng-0.19.0.tar.gz
+source_hash = 99e20b45dc75293abad3a795957de1a5302e16bdbc707c93550aaf20c9891baf
 
 [provide]
 dependency_names = quickjs-ng
