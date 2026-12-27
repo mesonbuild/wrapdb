@@ -10,6 +10,7 @@ test_sources = files(
   'main.c',
   'read.c',
   'test.c',
+  'threading.c',
   'timer.c',
   'user.c',
   'vnode.c',

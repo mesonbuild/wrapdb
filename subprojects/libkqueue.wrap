@@ -1,8 +1,8 @@
 [wrap-file]
-directory = libkqueue-2.6.3
-source_url = https://github.com/mheily/libkqueue/archive/refs/tags/v2.6.3.tar.gz
-source_filename = libkqueue-2.6.3.tar.gz
-source_hash = 7644993f87a099a5e5b655f501048549b91145006e4d7d5ad511d7ff3cf0b4e7
+directory = libkqueue-2.7.0
+source_url = https://github.com/mheily/libkqueue/archive/refs/tags/v2.7.0.tar.gz
+source_filename = libkqueue-2.7.0.tar.gz
+source_hash = 359702489ded4e466c721c5b02b0e569b914f13806b88c5846341efa5d05081b
 patch_directory = libkqueue
 
 [provide]
