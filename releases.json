@@ -2760,6 +2760,14 @@
       "1.17-1"
     ]
   },
+  "libtorrent": {
+    "dependency_names": [
+      "libtorrent"
+    ],
+    "versions": [
+      "0.16.32-1"
+    ]
+  },
   "libunibreak": {
     "dependency_names": [
       "libunibreak"

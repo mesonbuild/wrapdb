@@ -1,0 +1,9 @@
+[wrap-file]
+directory = libtorrent-0.16.32
+source_url = https://github.com/rakshasa/rtorrent/releases/download/v0.16.32/libtorrent-0.16.32.tar.gz
+source_filename = libtorrent-0.16.32.tar.gz
+source_hash = 61600ffd7c05f78c9e08bef5b977a043ca6695b430f46fb91c4de73f885d9b06
+patch_directory = libtorrent
+
+[provide]
+dependency_names = libtorrent
