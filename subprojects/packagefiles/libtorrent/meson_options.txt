@@ -1,0 +1,41 @@
+option(
+    'epoll',
+    type: 'feature',
+    description: 'Use epoll for polling',
+)
+option(
+    'execinfo',
+    type: 'feature',
+    description: 'Print backtraces using execinfo',
+)
+option(
+    'inotify',
+    type: 'feature',
+    description: 'Watch directories using inotify',
+)
+option(
+    'instrumentation',
+    type: 'boolean',
+    value: false,
+    description: 'Enable instrumentation',
+)
+option(
+    'kqueue',
+    type: 'feature',
+    description: 'Use kqueue for polling',
+)
+option(
+    'madvise',
+    type: 'feature',
+    description: 'Use madvise',
+)
+option(
+    'mincore',
+    type: 'feature',
+    description: 'Use mincore',
+)
+option(
+    'tests',
+    type: 'feature',
+    description: 'Build unit tests',
+)

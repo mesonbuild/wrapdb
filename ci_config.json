@@ -960,6 +960,26 @@
       "windows": false
     }
   },
+  "libtorrent": {
+    "_comment": "- No upstream Windows support",
+    "build_on": {
+      "msys2": false,
+      "windows": false
+    },
+    "alpine_packages": [
+      "cppunit-dev",
+      "openssl-dev"
+    ],
+    "brew_packages": [
+      "cppunit"
+    ],
+    "debian_packages": [
+      "libcppunit-dev"
+    ],
+    "build_options": [
+      "libtorrent:tests=enabled"
+    ]
+  },
   "libupnp": {
     "_comment": "Requires some special pthread library",
     "build_on": {
