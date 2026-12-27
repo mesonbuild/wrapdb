@@ -1,9 +1,9 @@
 project(
   'libkqueue',
   'c',
-  version: '2.6.3',
+  version: '2.7.0',
   license: 'ISC AND BSD-2-Clause',
-  meson_version: '>=0.54.1',
+  meson_version: '>=0.56.0',
 )
 
 varr = meson.project_version().split('.')
@@ -50,7 +50,10 @@ cdata.set10(
   'HAVE_NOTE_TRUNCATE',
   cc.has_header_symbol('sys/event.h', 'NOTE_TRUNCATE'),
 )
-cdata.set10('HAVE_EPOLLRDHUP', cc.has_header_symbol('sys/epoll.h', 'EPOLLRDHUP'))
+cdata.set10(
+  'HAVE_EPOLLRDHUP',
+  cc.has_header_symbol('sys/epoll.h', 'EPOLLRDHUP'),
+)
 cdata.set10('HAVE_DECL_PPOLL', cc.has_function('ppoll'))
 cdata.set10('HAVE_SYS_PIDFD_OPEN', cc.has_function('pidfd_open'))
 
@@ -86,9 +89,6 @@ if target_machine.system() == 'windows'
   kqueue_deps = cc.find_library('ws2_32')
 elif target_machine.system() == 'linux'
   kqueue_sources += files(
-    'src/@0@/proc.c'.format(
-      cdata.get('HAVE_SYS_PIDFD_OPEN', 0) == 1 ? 'linux' : 'posix',
-    ),
     'src/linux/platform.c',
     'src/linux/read.c',
     'src/linux/signal.c',
@@ -96,6 +96,9 @@ elif target_machine.system() == 'linux'
     'src/linux/user.c',
     'src/linux/vnode.c',
     'src/linux/write.c',
+    'src/@0@/proc.c'.format(
+      cdata.get('HAVE_SYS_PIDFD_OPEN', 0) == 1 ? 'linux' : 'posix',
+    ),
   )
 
   kqueue_inc += 'src/common'
