@@ -2,9 +2,9 @@ project(
   'xxHash',
   'c',
   # library files are BSD licensed. xxhsum utility is GPL licensed.
-  license: 'BSD-2-Clause and GPL-2.0',
+  license: 'BSD-2-Clause AND GPL-2.0-or-later',
   version: '0.8.3',
-  meson_version: '>=0.54.0',
+  meson_version: '>=0.56.0',
 )
 
 cc = meson.get_compiler('c')
