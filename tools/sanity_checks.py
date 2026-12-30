@@ -699,8 +699,8 @@ class TestReleases(unittest.TestCase):
                             f"meson_version '{project['meson_version']}' must be at least '>={MINIMUM_MESON_VERSION}'")
 
         with self.subTest(step='check_license'):
-            self.assertIn('license', project)  # project must specify license
-            self.assertIs(type(project['license']), str)  # license must not use legacy list syntax
+            self.assertIn('license', project, 'project must specify license')
+            self.assertIs(type(project['license']), str, 'license must not use legacy list syntax')
             try:
                 import license_expression  # type: ignore[import-untyped]
             except ImportError:
