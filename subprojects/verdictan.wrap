@@ -1,0 +1,9 @@
+[wrap-file]
+directory = sdk-0.1.2
+source_url = https://github.com/verdictan/sdk/archive/refs/tags/v0.1.2.tar.gz
+source_filename = verdictan-0.1.2.tar.gz
+source_hash = 7b6c13cdb3eef32252329865902023121aec2ec4e5d4f742ddd254caa2e28db3
+patch_directory = verdictan
+
+[provide]
+dependency_names = verdictan

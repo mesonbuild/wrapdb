@@ -5025,6 +5025,14 @@
       "2.3.0-1"
     ]
   },
+  "verdictan": {
+    "dependency_names": [
+      "verdictan"
+    ],
+    "versions": [
+      "0.1.2-1"
+    ]
+  },
   "vo-aacenc": {
     "dependency_names": [
       "vo-aacenc"
