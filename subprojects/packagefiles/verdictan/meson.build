@@ -36,5 +36,5 @@ import('pkgconfig').generate(
   verdictan_lib,
   description: 'C and C++ clients for the Verdictan gateway and API',
   subdirs: ['verdictan/c', 'verdictan/cpp'],
-  requires: curl_dep,
+  requires: 'libcurl',
 )
