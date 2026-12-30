@@ -35,6 +35,7 @@ meson.override_dependency('verdictan', verdictan_dep)
 import('pkgconfig').generate(
   verdictan_lib,
   description: 'C and C++ clients for the Verdictan gateway and API',
+  url: 'https://verdictan.com/docs/api/',
   subdirs: ['verdictan/c', 'verdictan/cpp'],
   requires: 'libcurl',
 )
