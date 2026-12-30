@@ -695,8 +695,9 @@ class TestReleases(unittest.TestCase):
                           f"project() must specify meson_version (at least '>={MINIMUM_MESON_VERSION}')")
             ver = project['meson_version']
             self.assertTrue(ver.startswith('>='))
-            self.assertTrue(self.parse_meson_version(ver) >= self.parse_meson_version(MINIMUM_MESON_VERSION),
-                            f"meson_version '{project['meson_version']}' must be at least '>={MINIMUM_MESON_VERSION}'")
+            min_meson_ver = self.parse_meson_version(ver)
+            self.assertTrue(min_meson_ver >= self.parse_meson_version(MINIMUM_MESON_VERSION),
+                            f"meson_version '{ver}' must be at least '>={MINIMUM_MESON_VERSION}'")
 
         with self.subTest(step='check_license'):
             self.assertIn('license', project, 'project must specify license')
@@ -714,6 +715,10 @@ class TestReleases(unittest.TestCase):
                     raise Exception('Invalid license expression; see https://spdx.github.io/spdx-spec/v3.0.1/annexes/spdx-license-expressions/') from exc
                 except license_expression.ExpressionError as exc:
                     raise Exception('Invalid license; see https://spdx.org/licenses/') from exc
+
+        if min_meson_ver >= (1, 1, 0):
+            with self.subTest(step='check_license_files'):
+                self.assertIn('license_files', project, 'project requiring Meson >= 1.1 must specify license files')
 
         with self.subTest(step='check_default_options'):
             for name in self.get_default_options(project):
