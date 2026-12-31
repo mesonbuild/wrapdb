@@ -1,8 +1,8 @@
 [wrap-file]
-directory = pkgconf-3.0.11
-source_url = https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.11.tar.xz
-source_filename = pkgconf-3.0.11.tar.xz
-source_hash = d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4
+directory = pkgconf-3.0.12
+source_url = https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.12.tar.xz
+source_filename = pkgconf-3.0.12.tar.xz
+source_hash = 0f97be8a3e716e5fb8b9269dc66585a5904a51e85086c160d37d4d5f7cd1c2df
 
 [provide]
 dependency_names = libpkgconf
