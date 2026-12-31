@@ -142,6 +142,9 @@ PER_PROJECT_PERMITTED_FILES: dict[str, set[str]] = {
         'test_runner.c',
         'run_fortran.c',
     },
+    'nanoarrow': {
+        'flatcc.wrap',
+    },
     'openssl': {
         'bn_conf.h',
         'dso_conf.h',
