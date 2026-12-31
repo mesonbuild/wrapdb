@@ -1,8 +1,8 @@
 [wrap-file]
-directory = fontconfig-2.18.3
-source_url = https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/2.18.3/fontconfig-2.18.3.tar.xz
-source_filename = fontconfig-2.18.3.tar.xz
-source_hash = 4f7b554a38cdf78c033f666c8871f3749e14a094f65a07f630c91ed0b43d35e3
+directory = fontconfig-2.19.0
+source_url = https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/2.19.0/fontconfig-2.19.0.tar.xz
+source_filename = fontconfig-2.19.0.tar.xz
+source_hash = 726aa8ef573c08ae3a721ed537dea45070bd23f531b369a5b65034f4e3553227
 
 [provide]
 fontconfig = fontconfig_dep
