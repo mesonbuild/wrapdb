@@ -12,7 +12,7 @@ During installation unmodified Node.js tarball will be downloaded, its bundled O
 ## How to update to newer release
 Unless Node.js changes the mechanism we abuse above (unlikely, but possible, please check the diff between corresponding versions), `generator.sh` file can be used.
 
-Just update OpenSSL version in wrap file, update Node.js version in `generator.sh` file to such that contains matching OpenSSL version bundled with it and run `generator.sh` from the root of the repository:
+Just update OpenSSL version in wrap file, update Node.js version in `generator.sh` file to such that contains matching OpenSSL version bundled with it (the `openssl` field of each entry in <https://nodejs.org/dist/index.json> tells which OpenSSL version a Node.js release bundles) and run `generator.sh` from the root of the repository:
 ```
 subprojects/packagefiles/openssl/generator.sh
 ```
