@@ -1,8 +1,8 @@
 [wrap-file]
-directory = thread-pool-5.1.0
-source_url = https://github.com/bshoshany/thread-pool/archive/refs/tags/v5.1.0.zip
-source_filename = thread-pool-5.1.0.zip
-source_hash = ce4364b65d68465d6c8bc764997b3129178e0a52e6645443e7748973280f15d0
+directory = thread-pool-6.0.0
+source_url = https://github.com/bshoshany/thread-pool/archive/refs/tags/v6.0.0.zip
+source_filename = thread-pool-6.0.0.zip
+source_hash = be6e4a83092690baa94bae0c2628f634fe72d32de3ca2c1284d255a22d300ab6
 patch_directory = bshoshany-thread-pool
 
 [provide]
