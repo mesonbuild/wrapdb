@@ -7,10 +7,11 @@ BS_thread_pool_test_exe = executable(
 test(
   'BS_thread_pool_test',
   BS_thread_pool_test_exe,
-  args: 'log stdout tests',
+  args: ['--ignore-config', '--output=stdout', '--benchmarks=none'],
 )
 benchmark(
   'BS_thread_pool_test benchmark',
   BS_thread_pool_test_exe,
-  args: 'log stdout benchmarks',
+  args: ['--ignore-config', '--output=stdout', '--tests=none'],
+  timeout: 300,
 )
